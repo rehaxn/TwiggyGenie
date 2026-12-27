@@ -1,0 +1,88 @@
+*{box-sizing:border-box}
+body{margin:0;background:#fbfaf7;color:#25251f;font-family:'DM Sans Variable',sans-serif}
+button,input,select{font:inherit;color:inherit}
+button{background:transparent;cursor:pointer;border:0;padding:0}
+button:disabled{cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid #e9512166;outline-offset:3px}
+.frame{display:grid;height:100dvh;grid-template-columns:minmax(0,1fr) 350px;grid-template-rows:76px minmax(0,1fr)}
+.top{grid-column:1/-1;background:white;border-bottom:1px solid #ebe9e3;display:flex;align-items:center;gap:18px;padding:0 32px}
+.brand,.top button,.prompts button,.foodTitle,.messages summary,.step,.choice,.confirm,.bottom form{display:flex;align-items:center}
+.brand{gap:8px;font-size:24px;letter-spacing:-1.3px;font-weight:820}
+.brand em,h1 i{color:#e95121}
+.brand em{font-style:normal}
+.spacer{flex:1}
+.top button{gap:8px;font-weight:600;font-size:14px}
+.top button:hover,.prompts button:hover{color:#c83e13}
+.location{border-left:1px solid #e7e3de;padding:4px 0 4px 23px;margin-left:6px}
+.location svg:first-child{color:#e95121}
+.top .profile{border-radius:50%;height:39px;width:39px;justify-content:center;background:#fff0e7;color:#ba451c}
+.top .mobileBag,.closeCart,.shade{display:none}
+.conversation{display:flex;flex-direction:column;min-height:0}
+.scroll{flex:1;overflow:auto;display:flex;flex-direction:column;padding:0 36px}
+.intro,.messages,.bottom{width:min(100%,810px);margin:0 auto}
+.intro{margin:auto;text-align:center;padding:34px 0 38px}
+h1{font:520 clamp(40px,4.35vw,66px)/1.1 'Fraunces Variable',Georgia,serif;letter-spacing:-.052em;margin:10px 0 13px}
+h1 i{font-weight:480}
+.intro>p{font-size:17px;color:#726e68;margin:0 0 38px;letter-spacing:-.25px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.cards button{background:white;overflow:hidden;border-radius:18px;box-shadow:0 2px 4px #3d261007,0 0 0 1px #30210e10;transition:transform .18s,box-shadow .18s}
+.cards button:hover{transform:translateY(-4px);box-shadow:0 8px 20px #381c1015}
+.photo{display:block;aspect-ratio:1.5;background-image:url(/dishes.png);background-size:201% 201%}
+.dish1{background-position:100% 0}.dish2{background-position:0 100%}.dish3{background-position:100% 100%}
+.foodTitle{padding:14px 13px;justify-content:space-between;text-align:left;font-weight:670;font-size:clamp(13px,1.13vw,16px);letter-spacing:-.35px}
+.foodTitle svg{color:#817d77;flex-shrink:0}
+.prompts{display:flex;justify-content:center;flex-wrap:wrap;gap:9px;margin-top:24px}
+.prompts button{font-size:14px;font-weight:540;gap:7px;padding:9px 14px;background:white;border:1px solid #e6e2dc;border-radius:24px}
+.prompts svg{color:#e95121}.prompts button:nth-child(2) svg{color:#55854b}
+.bottom{width:min(calc(100% - 72px),810px);text-align:center;padding:12px 0 20px}
+.bottom form{background:white;border:1px solid #dfdad4;padding:12px 13px 12px 23px;border-radius:24px;box-shadow:0 5px 23px #49280809,0 2px 4px #49280805}
+.bottom form:focus-within{border-color:#ed814e}
+.bottom input{outline:none;border:none;background:none;min-width:0;flex:1;font-size:16px}
+.bottom input::placeholder{color:#88847c}
+.bottom form button{display:grid;place-items:center;background:#eb5021;color:white;border-radius:50%;height:44px;width:44px}
+.bottom form button:hover:not(:disabled),.confirm button:first-child:hover{background:#c43e12}
+.bottom small{display:block;color:#817e77;margin-top:12px;font-size:12px}
+.bottom [role=alert]{padding:10px;font-size:14px;color:#a63917}
+.bottom [role=alert] button{text-decoration:underline}
+.messages{padding:16px 0 26px;line-height:1.6;overflow-wrap:anywhere}
+.ask{width:fit-content;margin:22px 0 24px auto;border-radius:20px 20px 4px 20px;background:#ffebde;padding:12px 19px;max-width:85%}
+.bot{display:flex;gap:12px;align-items:flex-start}
+.bot>svg{flex:none}
+.bot>div{flex:1;min-width:0}
+.bot strong{display:block;margin:5px 0 8px}
+.messages summary,.step{gap:6px;font-size:13px;color:#78736d}
+.messages summary{cursor:pointer;width:fit-content}
+.messages details{margin-bottom:10px}
+.step{color:#57534c;padding:2px 0 2px 12px}
+.choice{width:100%;font-size:15px;justify-content:space-between;text-align:left;padding:12px 15px;margin:8px 0;background:white;border:1px solid #e7e1d9;border-radius:14px}
+.choice:hover:enabled{border-color:#e95121}
+.choice svg{flex:none}
+.confirm{gap:12px;margin:14px 0}
+.confirm button{padding:9px 16px;border-radius:16px;border:1px solid #ddd9d4;font-weight:600;font-size:14px}
+.confirm button:first-child{background:#e95121;color:white;border-color:transparent}
+@media(max-width:1100px){
+.frame{grid-template-columns:minmax(0,1fr) 310px}
+.scroll{padding:0 22px}.bottom{width:calc(100% - 44px)}
+.cards{gap:10px}.foodTitle{padding:13px 9px}.prompts button{padding:7px 11px}
+}
+@media(max-width:940px){
+.frame{grid-template-columns:minmax(0,1fr);grid-template-rows:68px minmax(0,1fr)}
+.side{display:none}.side.open{display:block;position:fixed;inset:0 0 0 auto;width:min(350px,96%);z-index:5}
+.shade{display:block;background:#25251f66;position:fixed;inset:0;z-index:4}
+.top .mobileBag,.closeCart{display:flex}.closeCart{position:absolute;right:20px;top:28px}
+}
+@media(max-width:620px){
+.top{padding:0 14px;gap:11px}.brand{font-size:19px;gap:3px;letter-spacing:-1px}.brand svg{width:32px}
+.top .prefs{display:none}.location{padding:0;border:none;margin:0}.top .location{font-size:12px;gap:3px}
+.top .profile{width:31px;height:31px}.profile svg{width:19px}.top .mobileBag{gap:2px}
+.scroll{padding:0 18px}.intro{padding:20px 0}.intro>svg{width:56px;height:56px}
+h1{font-size:clamp(29px,7.9vw,42px);margin:5px 0 10px}.intro>p{font-size:14px;margin:0 auto 21px;max-width:300px}
+.cards{grid-template-columns:1fr 1fr;max-width:420px;margin:auto;gap:12px}
+.foodTitle{font-size:13px;padding:9px 10px}.cards button{border-radius:14px}
+.prompts{gap:6px;margin:16px auto 0;max-width:320px}.prompts button{font-size:12px;padding:6px 12px}
+.bottom{width:calc(100% - 28px);padding:8px 0 12px}.bottom form{padding:8px 9px 8px 14px;border-radius:19px}
+.bottom form button{height:38px;width:38px}.bottom small{font-size:11px;margin-top:8px}
+.bottom input::placeholder{font-size:13px}.messages{font-size:15px}.bot{gap:6px}.bot>svg{width:27px}
+}
+@media(max-width:380px){.top{gap:7px}.location svg:first-child{display:none}.brand{font-size:17px}.foodTitle svg{display:none}}
+@media(max-height:720px) and (min-width:621px){.intro>svg{height:52px}.intro{padding:16px 0}.intro>p{margin-bottom:22px}.prompts{margin-top:16px}h1{font-size:42px}}

@@ -221,3 +221,20 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Twiggy Genie local files
+.venv/
+*.db*
+*.sqlite*
+__pycache__/
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+.env
+node_modules/
+.next/
+*.tsbuildinfo
+.env*.local
+.env.*
+!.env.example
