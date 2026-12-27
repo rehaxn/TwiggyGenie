@@ -1,0 +1,4 @@
+restaurant_id,date,authority,action,status,effective_date,resolved_date,source_url,is_synthetic
+R001,2026-11-15,Synthetic Food Safety Board,suspension,active,2026-11-16,,,true
+R002,2026-08-01,Synthetic Food Safety Board,violation,resolved,2026-08-02,2026-09-01,,true
+R003,2025-06-10,Synthetic Food Safety Board,violation,resolved,2025-06-12,2025-07-01,,true

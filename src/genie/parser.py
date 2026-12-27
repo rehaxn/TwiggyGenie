@@ -1,5 +1,6 @@
 """Small, deterministic English request grammar for the local catalogue."""
 
+from datetime import datetime
 import re
 
 
@@ -70,11 +71,58 @@ def update_profile(profile, command, cities):
     return updated
 
 
+def time_of_day_meal(now: datetime | None = None) -> str:
+    """Return a meal label based on local hour for time-of-day suggestions."""
+    hour = (now or datetime.now()).hour
+    if 5 <= hour < 11:
+        return "breakfast"
+    if 11 <= hour < 16:
+        return "lunch"
+    if 16 <= hour < 19:
+        return "snack"
+    return "dinner"
+
+
+def _normalize_hinglish(text: str) -> str:
+    """Rewrite common Hinglish constraint phrases into the English grammar."""
+    # Budget: "₹300 ke andar", "300 ke andar", "300 tak", "300 se kam"
+    text = re.sub(
+        r"((?:₹|rs\.?|inr)\s*\d+(?:,\d{3})*|\b\d+(?:,\d{3})*)\s*(?:ke\s+andar|se\s+kam|tak)\b",
+        r"under \1",
+        text,
+    )
+    # ETA: "30 min mein", "30 minutes mein"
+    text = re.sub(r"\b(\d+\s*(?:min|minute)s?)\s+mein\b", r"in \1", text)
+    # Allergens: "peanuts se allergy hai", "bina peanut", "peanut ke bina"
+    text = re.sub(
+        r"\b([a-z][a-z _-]{1,24}?)\s+se\s+allergy(?:\s+hai)?\b",
+        r"without \1",
+        text,
+    )
+    text = re.sub(r"\bbina\s+([a-z][a-z _-]{1,24}?)\b", r"without \1", text)
+    text = re.sub(r"\b([a-z][a-z _-]{1,24}?)\s+ke\s+bina\b", r"without \1", text)
+    # Spice & diet keywords
+    text = re.sub(r"\b(?:bahut|zyada)\s+teekha\b", "very spicy", text)
+    text = re.sub(r"\b(?:teekha|tikha|chatpata|masaledar)\b", "spicy", text)
+    text = re.sub(r"\b(?:shuddh\s+)?shakahari\b", "veg", text)
+    text = re.sub(r"\b(?:masahari|mansahari)\b", "nonveg", text)
+    # Remove Hinglish conversational filler
+    text = re.sub(
+        r"\b(?:bhai|yaar|dost|mujhe|mera|mere|chahiye|dikhao|batao|banao|"
+        r"mangwa|mangwao|dedo|bhej|kuch|khana|khaana|hai|hain|mein|aur|bhi|ka|ki|ke|ko|se|par|abhi|aaj)\b",
+        " ",
+        text,
+    )
+    return text
+
+
 def parse(text, cities):
     text = text.casefold().replace("i'm", "i am").replace("i’m", "i am")
+    text = _normalize_hinglish(text)
     query = {}
-    if re.search(r"\b(?:lunch|dinner|breakfast)\b", text):
+    if re.search(r"\b(?:lunch|dinner|breakfast|snack|snacks|nashta)\b", text):
         query["meal"] = True
+        text = re.sub(r"\b(?:nashta|snacks?)\b", " ", text)
     excluded = set()
     for name, aliases in ALLERGENS.items():
         pattern = rf"\b(?:{aliases})[ -]free\b"

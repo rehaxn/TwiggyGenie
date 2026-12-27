@@ -12,7 +12,7 @@ from sqlalchemy import create_engine, event
 from sqlalchemy.engine import make_url
 from sqlalchemy.pool import StaticPool
 
-from . import auth, catalog_api, commerce, web
+from . import auth, catalog_api, commerce, safebite, web
 from .mcp_server import MCPTransport
 from .storage import Catalog, _enable_foreign_keys
 
@@ -71,6 +71,6 @@ def create_app(database_url: str | None = None, data_dir: str | None = None):
         restaurants, dishes = app.state.catalog
         return {"status": "ok", "restaurants": len(restaurants), "dishes": len(dishes)}
 
-    for module in (auth, catalog_api, commerce, web):
+    for module in (auth, catalog_api, commerce, safebite, web):
         app.include_router(module.router)
     return app

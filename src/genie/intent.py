@@ -2,7 +2,7 @@
 
 import re
 
-from .parser import NUMBERS, number, parse
+from .parser import NUMBERS, number, parse, time_of_day_meal
 
 
 _CITIES = {name.lower(): name for name in (
@@ -91,9 +91,12 @@ def interpret(text: str) -> dict:
             line = re.sub(r"\bwhatever they recommend\b", "", line).strip(", .!?")
             if line in {"order", "get me", "order something", "order food", ""}:
                 return result
-        if re.search(r"\b(?:recommend|recommendations?|suggest|suggestions?|find|show|search|browse)\b", line):
+        if re.search(r"\b(?:what should i eat|time of day|for now|right now|suggest for now|meal for now)\b", line):
+            meal = time_of_day_meal()
+            return {"action": "search", "meal": True, "meal_label": meal, "filters": {}}
+        if re.search(r"\b(?:recommend|recommendations?|suggest|suggestions?|find|show|search|browse|dikhao|batao)\b", line):
             result["action"] = "search"
-            line = re.sub(r"\b(?:search for|search|browse|recommendations?|suggestions?)\b", "", line)
+            line = re.sub(r"\b(?:search for|search|browse|recommendations?|suggestions?|dikhao|batao)\b", "", line)
         line = re.sub(r"^(?:add|buy) | to (?:my |the )?cart$", "", line)
         return _details(line, result)
     except ValueError as error:

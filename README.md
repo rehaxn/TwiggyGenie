@@ -132,3 +132,30 @@ Try “no peanuts”, “without dairy” or “gluten free”. The catalogue ta
 | Model API cost | $0 |
 
 The evaluation runs all supplied profiles with isolated local databases and the English parser through the official MCP client and ASGI service. It simulates yes after a preview and measures the conversation excluding setup and verification queries. It checks the cart or tracked order, applicable diet, allergens, budget and confirmation flow. Clarification and refusal cases also use response text checks. The timing excludes network and provider latency. Case 6 names a restaurant absent from this snapshot, so that case only checks the refusal to substitute another restaurant. See the [recorded cases](docs/AGENT_RUN.json) and [failure analysis](docs/FAILURES.md). Rerun before reporting results for a deployed agent.
+
+## Hinglish & Time-of-Day Suggestions (Phase 6)
+
+The parser normalizes common Hinglish constraint phrases while retaining every dietary, allergen, spice, ETA and budget rule:
+
+- `"Bhai ₹300 ke andar spicy veg, peanuts se allergy hai"`
+- `"yaar 400 tak teekha paneer 30 min mein bina dairy chahiye"`
+- `"what should i eat right now"` uses the local hour (`breakfast`, `lunch`, `snack`, `dinner`) to suggest a meal.
+
+## SafeBite Demo (Phase 7)
+
+SafeBite is **disabled by default** and isolated from normal ranking and evaluation. It uses synthetic fixtures only ([data/safebite_demo.csv](data/safebite_demo.csv)) and labels every response `DEMO DATA`.
+
+- Set `GENIE_SAFEBITE=1` to enable `GET /api/safebite/demo` (optional `?restaurant_id=R001`).
+- Active suspensions are excluded in demo mode; resolved violations decay linearly from `0.25` to `0.0` over 365 days.
+- Missing records return `DEMO DATA · no demo record found` and provide no assurance of safety.
+
+## Deployment (Phase 8)
+
+Build and run the API container:
+
+```powershell
+docker build -t twiggy-genie-api .
+docker run -p 8000:8000 -e DATABASE_URL=postgresql://... twiggy-genie-api
+```
+
+Set `GENIE_MCP_HOST` to your external hostname when hosting behind a TLS reverse proxy, and configure `GENIE_API` before building the Next.js frontend.

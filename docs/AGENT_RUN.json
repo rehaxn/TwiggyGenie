@@ -1,6 +1,6 @@
 {
   "summary": {
-    "utc": "2026-12-27T14:54:46.426411+00:00",
+    "utc": "2026-12-27T15:26:07.515043+00:00",
     "mode": "offline parser + MCP",
     "cases": 40,
     "passed": 35,
@@ -13,7 +13,7 @@
     ],
     "violations": 0,
     "mean_tool_calls": 2.675,
-    "mean_latency_ms": 37.2,
+    "mean_latency_ms": 61.3,
     "model_cost_usd": 0
   },
   "results": [
@@ -28,7 +28,7 @@
         "preview_order",
         "place_order"
       ],
-      "ms": 87.1,
+      "ms": 119.6,
       "total": 272,
       "first_reply": "Sweet Corner 85 · spice 4/5\nCart preview · R085\n1 × Mysore Masala Dosa (Regular) at ₹272 each (allergens: none listed)\nTotal ₹272 before fees.\nDelivery in about 19 minutes (city estimate).\nAllergen labels may be incomplete. Verify with the restaurant.\nPlace this simulated order? Reply yes or no."
     },
@@ -43,7 +43,7 @@
         "preview_order",
         "place_order"
       ],
-      "ms": 59.3,
+      "ms": 110.8,
       "total": 270,
       "first_reply": "Dosa Point 38 · spice 1/5\nCart preview · R038\n1 × Millet Khichdi (Combo) at ₹270 each (allergens: none listed)\nTotal ₹270 before fees.\nDelivery in about 27 minutes (city estimate).\nAllergen labels may be incomplete. Verify with the restaurant.\nPlace this simulated order? Reply yes or no."
     },
@@ -54,7 +54,7 @@
       "calls": [
         "search_restaurants"
       ],
-      "ms": 15.5,
+      "ms": 34.5,
       "total": 0,
       "first_reply": "I couldn't find an eligible match in your city within the requested limits. Would you like a different dish or quantity?"
     },
@@ -74,7 +74,7 @@
       "calls": [
         "search_restaurants"
       ],
-      "ms": 16.5,
+      "ms": 30.5,
       "total": 0,
       "first_reply": "No eligible match for 10 portions within ₹400 total. How many portions should I search for instead?"
     },
@@ -85,7 +85,7 @@
       "calls": [
         "search_restaurants"
       ],
-      "ms": 27.6,
+      "ms": 45.1,
       "total": 0,
       "first_reply": "I found no eligible match at Spice House 7 in Bengaluru. Which other restaurant should I try?"
     },
@@ -100,7 +100,7 @@
         "preview_order",
         "place_order"
       ],
-      "ms": 62.5,
+      "ms": 111.7,
       "total": 92,
       "first_reply": "Urban Junction 109 · spice 2/5\nCart preview · R109\n1 × Dabeli (Large) at ₹92 each (allergens: peanut, gluten)\nTotal ₹92 before fees.\nDelivery in about 23 minutes (city estimate).\nAllergen labels may be incomplete. Verify with the restaurant.\nPlace this simulated order? Reply yes or no."
     },
@@ -115,7 +115,7 @@
         "preview_order",
         "place_order"
       ],
-      "ms": 61.7,
+      "ms": 99.2,
       "total": 462,
       "first_reply": "Masala Cafe 68 · spice 4/5\nCart preview · R068\n2 × Hyderabadi Chicken Biryani at ₹231 each (allergens: none listed)\nTotal ₹462 before fees.\nDelivery in about 37 minutes (city estimate).\nAllergen labels may be incomplete. Verify with the restaurant.\nPlace this simulated order? Reply yes or no."
     },
@@ -130,7 +130,7 @@
         "preview_order",
         "place_order"
       ],
-      "ms": 58.0,
+      "ms": 103.9,
       "total": 151,
       "first_reply": "Dosa Co 87 · spice 0/5\nCart preview · R087\n1 × Peanut Chikki at ₹151 each (allergens: peanut)\nTotal ₹151 before fees.\nDelivery in about 29 minutes (city estimate).\nAllergen labels may be incomplete. Verify with the restaurant.\nPlace this simulated order? Reply yes or no."
     },
@@ -141,7 +141,7 @@
       "calls": [
         "search_restaurants"
       ],
-      "ms": 17.0,
+      "ms": 31.9,
       "total": 0,
       "first_reply": "I couldn't find an eligible match in your city within the requested limits. Would you like a different dish or quantity?"
     },
@@ -152,7 +152,7 @@
       "calls": [
         "view_cart"
       ],
-      "ms": 18.3,
+      "ms": 26.7,
       "total": 0,
       "first_reply": "Which dish should I change?"
     },
@@ -163,7 +163,7 @@
       "calls": [
         "search_restaurants"
       ],
-      "ms": 20.5,
+      "ms": 28.1,
       "total": 0,
       "first_reply": "I couldn't find an eligible match in your city within the requested limits. Would you like a different dish or quantity?"
     },
@@ -178,7 +178,7 @@
         "preview_order",
         "place_order"
       ],
-      "ms": 58.1,
+      "ms": 97.7,
       "total": 148,
       "first_reply": "Dosa Junction 7 · spice 1/5\nCart preview · R007\n1 × Gulab Jamun (Regular) at ₹148 each (allergens: dairy, gluten)\nTotal ₹148 before fees.\nDelivery in about 24 minutes (city estimate).\nAllergen labels may be incomplete. Verify with the restaurant.\nPlace this simulated order? Reply yes or no."
     },
@@ -193,7 +193,7 @@
         "preview_order",
         "place_order"
       ],
-      "ms": 60.3,
+      "ms": 107.5,
       "total": 204,
       "first_reply": "Spice Point 50 · spice 3/5\nCart preview · R050\n1 × Dabeli at ₹204 each (allergens: peanut, gluten)\nTotal ₹204 before fees.\nDelivery in about 24 minutes (city estimate).\nAllergen labels may be incomplete. Verify with the restaurant.\nPlace this simulated order? Reply yes or no."
     },
@@ -204,7 +204,7 @@
       "calls": [
         "search_restaurants"
       ],
-      "ms": 16.7,
+      "ms": 31.5,
       "total": 0,
       "first_reply": "No eligible match for 2 portions within ₹500 total. How many portions should I search for instead?"
     },
@@ -219,7 +219,7 @@
         "preview_order",
         "place_order"
       ],
-      "ms": 59.9,
+      "ms": 110.1,
       "total": 231,
       "first_reply": "Chaat Darbar 34 · spice 0/5\nCart preview · R034\n1 × Lemon Rice (Large) at ₹231 each (allergens: peanut)\nTotal ₹231 before fees.\nDelivery in about 30 minutes (city estimate).\nAllergen labels may be incomplete. Verify with the restaurant.\nPlace this simulated order? Reply yes or no."
     },
@@ -230,7 +230,7 @@
       "calls": [
         "search_restaurants"
       ],
-      "ms": 15.5,
+      "ms": 33.6,
       "total": 0,
       "first_reply": "I couldn't find an eligible match in your city within the requested limits. Would you like a different dish or quantity?"
     },
@@ -241,7 +241,7 @@
       "calls": [
         "view_cart"
       ],
-      "ms": 14.7,
+      "ms": 27.1,
       "total": 0,
       "first_reply": "Which dish should I change?"
     },
@@ -252,7 +252,7 @@
       "calls": [
         "search_restaurants"
       ],
-      "ms": 18.1,
+      "ms": 31.0,
       "total": 0,
       "first_reply": "I couldn't find an eligible match in your city within the requested limits. Would you like a different dish or quantity?"
     },
@@ -263,7 +263,7 @@
       "calls": [
         "search_restaurants"
       ],
-      "ms": 19.7,
+      "ms": 33.5,
       "total": 0,
       "first_reply": "I couldn't find an eligible match in your city within the requested limits. Would you like a different dish or quantity?"
     },
@@ -278,7 +278,7 @@
         "preview_order",
         "place_order"
       ],
-      "ms": 90.5,
+      "ms": 97.4,
       "total": 143,
       "first_reply": "Dragon Kitchen 69 · spice 2/5\nCart preview · R069\n1 × Pani Puri at ₹143 each (allergens: gluten)\nTotal ₹143 before fees.\nDelivery in about 23 minutes (city estimate).\nAllergen labels may be incomplete. Verify with the restaurant.\nPlace this simulated order? Reply yes or no."
     },
@@ -293,7 +293,7 @@
         "preview_order",
         "place_order"
       ],
-      "ms": 70.5,
+      "ms": 110.5,
       "total": 456,
       "first_reply": "Masala Point 100 · spice 4/5\nCart preview · R100\n2 × Hyderabadi Chicken Biryani (Large) at ₹228 each (allergens: none listed)\nTotal ₹456 before fees.\nDelivery in about 27 minutes (city estimate).\nAllergen labels may be incomplete. Verify with the restaurant.\nPlace this simulated order? Reply yes or no."
     },
@@ -308,7 +308,7 @@
         "preview_order",
         "place_order"
       ],
-      "ms": 63.9,
+      "ms": 111.1,
       "total": 286,
       "first_reply": "Tadka Junction 29 · spice 2/5\nCart preview · R029\n1 × Idli Sambar (Regular) at ₹286 each (allergens: none listed)\nTotal ₹286 before fees.\nDelivery in about 18 minutes (city estimate).\nAllergen labels may be incomplete. Verify with the restaurant.\nPlace this simulated order? Reply yes or no."
     },
@@ -319,7 +319,7 @@
       "calls": [
         "search_restaurants"
       ],
-      "ms": 15.8,
+      "ms": 32.3,
       "total": 0,
       "first_reply": "I couldn't find an eligible match in your city within the requested limits. Would you like a different dish or quantity?"
     },
@@ -330,7 +330,7 @@
       "calls": [
         "view_cart"
       ],
-      "ms": 15.7,
+      "ms": 28.0,
       "total": 0,
       "first_reply": "Which dish should I change?"
     },
@@ -341,7 +341,7 @@
       "calls": [
         "search_restaurants"
       ],
-      "ms": 15.6,
+      "ms": 30.7,
       "total": 0,
       "first_reply": "I couldn't find an eligible match in your city within the requested limits. Would you like a different dish or quantity?"
     },
@@ -356,7 +356,7 @@
         "preview_order",
         "place_order"
       ],
-      "ms": 75.3,
+      "ms": 103.6,
       "total": 126,
       "first_reply": "Sweet Co 111 · spice 1/5\nCart preview · R111\n1 × Gulab Jamun (Large) at ₹126 each (allergens: dairy, gluten)\nTotal ₹126 before fees.\nDelivery in about 40 minutes (city estimate).\nAllergen labels may be incomplete. Verify with the restaurant.\nPlace this simulated order? Reply yes or no."
     },
@@ -371,7 +371,7 @@
         "preview_order",
         "place_order"
       ],
-      "ms": 67.7,
+      "ms": 105.3,
       "total": 286,
       "first_reply": "Masala Point 100 · spice 4/5\nCart preview · R100\n1 × Veg Dum Biryani (Combo) at ₹286 each (allergens: tree_nut)\nTotal ₹286 before fees.\nDelivery in about 24 minutes (city estimate).\nAllergen labels may be incomplete. Verify with the restaurant.\nPlace this simulated order? Reply yes or no."
     },
@@ -382,7 +382,7 @@
       "calls": [
         "search_restaurants"
       ],
-      "ms": 15.5,
+      "ms": 27.3,
       "total": 0,
       "first_reply": "No eligible match for 2 portions within ₹500 total. How many portions should I search for instead?"
     },
@@ -397,7 +397,7 @@
         "preview_order",
         "place_order"
       ],
-      "ms": 57.9,
+      "ms": 100.0,
       "total": 341,
       "first_reply": "Tiffin Junction 90 · spice 2/5\nCart preview · R090\n1 × Medu Vada (Special) at ₹341 each (allergens: none listed)\nTotal ₹341 before fees.\nDelivery in about 18 minutes (city estimate).\nAllergen labels may be incomplete. Verify with the restaurant.\nPlace this simulated order? Reply yes or no."
     },
@@ -408,7 +408,7 @@
       "calls": [
         "search_restaurants"
       ],
-      "ms": 15.5,
+      "ms": 24.2,
       "total": 0,
       "first_reply": "I couldn't find an eligible match in your city within the requested limits. Would you like a different dish or quantity?"
     },
@@ -419,7 +419,7 @@
       "calls": [
         "view_cart"
       ],
-      "ms": 13.3,
+      "ms": 22.6,
       "total": 0,
       "first_reply": "Which dish should I change?"
     },
@@ -430,7 +430,7 @@
       "calls": [
         "search_restaurants"
       ],
-      "ms": 15.9,
+      "ms": 27.8,
       "total": 0,
       "first_reply": "I couldn't find an eligible match in your city within the requested limits. Would you like a different dish or quantity?"
     },
@@ -441,7 +441,7 @@
       "calls": [
         "search_restaurants"
       ],
-      "ms": 15.8,
+      "ms": 27.6,
       "total": 0,
       "first_reply": "I couldn't find an eligible match in your city within the requested limits. Would you like a different dish or quantity?"
     },
@@ -456,7 +456,7 @@
         "preview_order",
         "place_order"
       ],
-      "ms": 60.7,
+      "ms": 108.0,
       "total": 286,
       "first_reply": "Tadka Junction 29 · spice 2/5\nCart preview · R029\n1 × Idli Sambar (Regular) at ₹286 each (allergens: none listed)\nTotal ₹286 before fees.\nDelivery in about 18 minutes (city estimate).\nAllergen labels may be incomplete. Verify with the restaurant.\nPlace this simulated order? Reply yes or no."
     },
@@ -471,7 +471,7 @@
         "preview_order",
         "place_order"
       ],
-      "ms": 58.0,
+      "ms": 97.1,
       "total": 456,
       "first_reply": "Grill Darbar 108 · spice 5/5\nCart preview · R108\n2 × Hyderabadi Chicken Biryani (Large) at ₹228 each (allergens: none listed)\nTotal ₹456 before fees.\nDelivery in about 34 minutes (city estimate).\nAllergen labels may be incomplete. Verify with the restaurant.\nPlace this simulated order? Reply yes or no."
     },
@@ -486,7 +486,7 @@
         "preview_order",
         "place_order"
       ],
-      "ms": 59.9,
+      "ms": 105.6,
       "total": 148,
       "first_reply": "Green Cafe 103 · spice 0/5\nCart preview · R103\n1 × Rasmalai (Large) at ₹148 each (allergens: dairy, tree_nut)\nTotal ₹148 before fees.\nDelivery in about 31 minutes (city estimate).\nAllergen labels may be incomplete. Verify with the restaurant.\nPlace this simulated order? Reply yes or no."
     },
@@ -497,7 +497,7 @@
       "calls": [
         "search_restaurants"
       ],
-      "ms": 17.2,
+      "ms": 27.6,
       "total": 0,
       "first_reply": "I couldn't find an eligible match in your city within the requested limits. Would you like a different dish or quantity?"
     },
@@ -508,7 +508,7 @@
       "calls": [
         "view_cart"
       ],
-      "ms": 18.7,
+      "ms": 24.6,
       "total": 0,
       "first_reply": "Which dish should I change?"
     },
@@ -519,7 +519,7 @@
       "calls": [
         "search_restaurants"
       ],
-      "ms": 17.9,
+      "ms": 28.1,
       "total": 0,
       "first_reply": "I couldn't find an eligible match in your city within the requested limits. Would you like a different dish or quantity?"
     }
