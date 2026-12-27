@@ -140,7 +140,7 @@ Try “no peanuts”, “without dairy” or “gluten free”. The catalogue ta
 .\.venv\Scripts\python scripts/eval_agent.py
 ```
 
-[Recorded CLI output](docs/EXAMPLES.md) uses a fresh database for each request. The commerce check uses a disposable SQLite file unless GENIE_TEST_DATABASE_URL is set. Point it only at a dedicated test database because it migrates, seeds and writes test records. The MCP check starts a disposable local server, exercises all eight tools with the official Python client and shuts it down. See [architecture](ARCHITECTURE.md), [decisions](docs/NOTES.md) and the [build guide](TWIGGY_GENIE_BUILD_GUIDE.md).
+[Recorded CLI output](docs/EXAMPLES.md) uses a fresh database for each request. The commerce check uses a disposable SQLite file unless GENIE_TEST_DATABASE_URL is set. Point it only at a dedicated test database because it migrates, seeds and writes test records. The MCP check starts a disposable local server, exercises all eight tools with the official Python client and shuts it down. See [architecture](ARCHITECTURE.md), [decisions](docs/NOTES.md) and the [build guide](docs/BUILD_GUIDE.md).
 
 ### Local evaluation on 27 December 2026
 
