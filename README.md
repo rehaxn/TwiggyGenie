@@ -7,10 +7,6 @@ Twiggy Genie includes a Next.js chat app, a conversational terminal agent, an of
 | Surface | URL |
 |---|---|
 | **Web App (Next.js on Vercel)** | [https://twiggy-genie-bay-two.vercel.app](https://twiggy-genie-bay-two.vercel.app) |
-| **Commerce API (FastAPI on Render)** | [https://twiggy-genie-api-x6yn.onrender.com/health](https://twiggy-genie-api-x6yn.onrender.com/health) |
-| **Interactive API Docs** | [https://twiggy-genie-api-x6yn.onrender.com/docs](https://twiggy-genie-api-x6yn.onrender.com/docs) |
-| **Remote MCP Endpoint (Streamable HTTP)** | `https://twiggy-genie-api-x6yn.onrender.com/mcp` |
-
 > Note: Render's free tier spins down after ~15 minutes of inactivity, so the first request after idle may take ~30–60 seconds to wake up.
 
 ### Quick test token (live)
