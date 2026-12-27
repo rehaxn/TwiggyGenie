@@ -2,6 +2,27 @@
 
 Twiggy Genie includes a Next.js chat app, a conversational terminal agent, an offline recommender, an authenticated commerce API and eight MCP tools for the supplied six-city catalogue. Orders are simulated. No component contacts a real restaurant or payment processor.
 
+## Live Demo & Endpoints
+
+| Surface | URL |
+|---|---|
+| **Web App (Next.js on Vercel)** | [https://twiggy-genie-bay-two.vercel.app](https://twiggy-genie-bay-two.vercel.app) |
+| **Commerce API (FastAPI on Render)** | [https://twiggy-genie-api-x6yn.onrender.com/health](https://twiggy-genie-api-x6yn.onrender.com/health) |
+| **Interactive API Docs** | [https://twiggy-genie-api-x6yn.onrender.com/docs](https://twiggy-genie-api-x6yn.onrender.com/docs) |
+| **Remote MCP Endpoint (Streamable HTTP)** | `https://twiggy-genie-api-x6yn.onrender.com/mcp` |
+
+> Note: Render's free tier spins down after ~15 minutes of inactivity, so the first request after idle may take ~30–60 seconds to wake up.
+
+### Quick test token (live)
+
+```bash
+curl -X POST https://twiggy-genie-api-x6yn.onrender.com/api/eval/token \
+  -H "Content-Type: application/json" \
+  -d '{"diet":"veg","allergens":["peanut"],"city":"Bengaluru","budget":500}'
+```
+
+Use the returned `token` as `Authorization: Bearer <token>` against `https://twiggy-genie-api-x6yn.onrender.com/mcp`.
+
 ## Run the web app
 
 Start the API using the Python setup below. In a second PowerShell window from the project root, use Node.js 22 or newer and run
@@ -128,8 +149,9 @@ Try “no peanuts”, “without dairy” or “gluten free”. The catalogue ta
 | Task success | 35/40 (87.5%) |
 | Detected constraint violations | 0 |
 | Mean tool calls per case | 2.675 |
-| Mean latency per case | 37.2 ms |
+| Mean latency per case | 61.3 ms |
 | Model API cost | $0 |
+| Automated test suite (`pytest -q`) | 107 passed |
 
 The evaluation runs all supplied profiles with isolated local databases and the English parser through the official MCP client and ASGI service. It simulates yes after a preview and measures the conversation excluding setup and verification queries. It checks the cart or tracked order, applicable diet, allergens, budget and confirmation flow. Clarification and refusal cases also use response text checks. The timing excludes network and provider latency. Case 6 names a restaurant absent from this snapshot, so that case only checks the refusal to substitute another restaurant. See the [recorded cases](docs/AGENT_RUN.json) and [failure analysis](docs/FAILURES.md). Rerun before reporting results for a deployed agent.
 
